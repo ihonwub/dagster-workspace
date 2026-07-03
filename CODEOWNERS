@@ -1,0 +1,24 @@
+# Ownership for the self-service workspace repo. CODEOWNERS is last-match-wins,
+# so the per-team location lines at the bottom override the platform catch-all
+# above them.
+#
+# NOTE: these @org/<team> handles are PLACEHOLDERS documenting the intended model.
+# They only enforce once this repo lives in a GitHub org with those teams defined
+# (a personal account has no teams). Swap them for real handles at that point.
+
+# --- Platform owns all the machinery -----------------------------------------
+/Chart.yaml            @org/platform-eng
+/values.yaml           @org/platform-eng
+/values-dev.yaml       @org/platform-eng
+/values-preprod.yaml   @org/platform-eng
+/templates/            @org/platform-eng
+/.github/              @org/platform-eng
+
+# Catch-all: a NEW locations/<team>.yaml with no per-team line below still needs
+# platform review (onboarding a team is a platform decision). Guardrail #3.
+/locations/            @org/platform-eng
+
+# --- Per team: each team owns exactly its own file ---------------------------
+# Patterns cover both enabled (signals.yaml) and disabled (signals.yaml.disabled).
+/locations/signals*    @org/ds-signals
+/locations/finance*    @org/ds-finance

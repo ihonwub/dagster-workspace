@@ -1,0 +1,33 @@
+name: validate-locations
+
+# Guardrail for the self-service surface: every PR that touches a location file
+# (or the chart machinery) must pass required-key + immutable-tag validation and
+# render the chart. This is what makes it safe to give DS teams merge autonomy.
+on:
+  pull_request:
+    paths:
+      - "locations/**"
+      - "templates/**"
+      - "Chart.yaml"
+      - "values*.yaml"
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Lint location YAML
+        run: pipx run yamllint -d relaxed locations/
+
+      - name: Validate location schema + immutable tags
+        run: |
+          python3 -m pip install --quiet pyyaml
+          python3 .github/scripts/validate_locations.py
+
+      - uses: azure/setup-helm@v4
+
+      # The workspace chart has no subchart deps, so no `helm dependency build`.
+      # This catches malformed templates/ changes; per-file schema is covered above.
+      - name: Render workspace chart
+        run: helm template . > /dev/null
