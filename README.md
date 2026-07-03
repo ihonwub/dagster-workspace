@@ -48,6 +48,14 @@ your one file into a running, registered location. See `CODEOWNERS`.
 
 Both track `main`, so a merged location goes live on the next sync (no pinning).
 
+## Need AWS access from your assets?
+
+The cluster uses **EKS Pod Identity**. If your location's code needs AWS
+permissions (S3, Athena, …), the platform adds a Pod Identity association mapping
+your namespace's ServiceAccount (`dagster-loc-<name>` in `dagster-<name>`) to an
+IAM role — file a platform PR / ticket. Locations that make no AWS calls need
+nothing.
+
 ## Local check
 
 ```sh
