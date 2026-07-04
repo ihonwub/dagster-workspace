@@ -17,7 +17,7 @@ dagsterApiGrpcArgs:
   - -m
   - signals_pipeline.definitions
 image:
-  repository: 381491911327.dkr.ecr.us-west-2.amazonaws.com/dagster-signals
+  repository: 123456789012.dkr.ecr.us-west-2.amazonaws.com/dagster-signals
   tag: "0.1.0"                 # IMMUTABLE — CI rejects mutable tags like 'latest'
   pullPolicy: Always
 resources:
